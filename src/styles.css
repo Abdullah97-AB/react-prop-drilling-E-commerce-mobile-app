@@ -1,0 +1,131 @@
+/* Base Styling */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: #f0f2f5;
+  color: #333;
+}
+
+/* 🎨 Modern Banner Container */
+.banner-modern-container {
+  position: relative;
+  width: 100%;
+  height: 240px;
+  border-radius: 18px;
+  margin-bottom: 28px;
+  background-color: #02205e;
+  box-shadow: 0 12px 30px rgba(73, 2, 37, 0.2);
+  overflow: hidden;
+}
+
+/* Smooth Zoom & Fade Animation for Image */
+@keyframes zoomFadeIn {
+  0% {
+    opacity: 0.3;
+    transform: scale(1.08);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0px);
+  }
+}
+
+.animate-zoom-fade {
+  animation: zoomFadeIn 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+  will-change: transform, opacity, filter;
+}
+
+/* Elegant Slide-Up Animation for Content Card */
+@keyframes slideUpFade {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up {
+  animation: slideUpFade 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
+  opacity: 0; /* Starts hidden until keyframe triggers */
+  will-change: transform, opacity;
+}
+
+/* 🔮 Glassmorphism Card Style */
+.banner-glass-card {
+  background: rgba(5, 12, 29, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+  border-radius: 14px;
+  padding: 14px 20px;
+}
+
+/* Custom Scrollbar for Brands */
+.brand-scroll-container::-webkit-scrollbar {
+  height: 5px;
+}
+.brand-scroll-container::-webkit-scrollbar-thumb {
+  background: #0078AD;
+  border-radius: 10px;
+}
+
+/* 🖱️ Add to Cart Button Hover & Active Effect */
+.btn-add-cart {
+  background-color: #07455f;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+}
+
+.btn-add-cart:hover {
+  background-color: #005a82 !important; /* Cursor aane par dark blue shade */
+  transform: translateY(-1px); /* Slight lift effect */
+  box-shadow: 0 4px 10px rgba(0, 120, 173, 0.3);
+}
+
+.btn-add-cart:active {
+  transform: translateY(0); /* Click press effect */
+}
+
+/* 🔔 Add to Cart Pop-up Toast Notification */
+.toast-notification {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  background-color: #16a34a; /* Green success alert */
+  color: #ffffff;
+  padding: 12px 20px;
+  border-radius: 10px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  font-size: 14px;
+  font-weight: 600;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  animation: slideInRight 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes slideInRight {
+  0% {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
